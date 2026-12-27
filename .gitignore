@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies and build output
+node_modules/
+
+# Local media, recordings and scratch files
+live/
+demo/
+screens/
+*.mp4
+*.webm
+*.mov
+*.mp3
+*.wav
+*.log
+*.tmp
+.DS_Store

@@ -1,0 +1,14 @@
+{
+  "name": "signbridge-desk",
+  "version": "0.2.0",
+  "description": "Two-way ASL conversation desk for service counters, built on the Sign-Speak API and IRIS 5.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Yuci Wang",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/run.mjs"
+  }
+}

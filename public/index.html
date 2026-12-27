@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignBridge Desk — two-way ASL at the service counter</title>
+<meta name="description" content="A two-way ASL conversation desk for clinics, pharmacies and public counters, built on the Sign-Speak API and IRIS 5.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to conversation</a>
+<header class="top">
+  <div class="brand">
+    <img src="favicon.svg" alt="" width="40" height="40">
+    <div>
+      <h1>SignBridge Desk</h1>
+      <p class="tag">Two-way ASL conversation for counters, clinics and pharmacies</p>
+    </div>
+  </div>
+  <div class="tools">
+    <span id="modeBadge" class="badge" role="status">Checking…</span>
+    <button id="demoSwitch" class="btn small" type="button" hidden>Switch to Demo mode</button>
+    <label class="toggle"><input type="checkbox" id="contrastToggle"> High contrast</label>
+    <label class="toggle"><input type="checkbox" id="largeToggle"> Larger text</label>
+  </div>
+</header>
+
+<main id="main" class="grid">
+  <section class="panel signer" aria-labelledby="signerTitle">
+    <h2 id="signerTitle"><span class="who">Deaf or hard-of-hearing visitor</span> signs in ASL</h2>
+    <div class="stage">
+      <video id="cam" autoplay playsinline muted aria-label="Camera preview"></video>
+      <div id="camOff" class="stage-msg">Camera is off</div>
+      <div id="liveCaption" class="caption" aria-live="polite"></div>
+    </div>
+    <div class="row">
+      <button id="camStart" class="btn">Start camera</button>
+      <button id="liveStart" class="btn primary" disabled>Start live signing</button>
+      <button id="liveStop" class="btn" disabled>Finish signing</button>
+      <button id="clipRecord" class="btn" disabled>Record a clip</button>
+    </div>
+    <div class="row">
+      <label class="file">Upload ASL video <input type="file" id="aslFile" accept="video/*"></label>
+      <label class="toggle"><input type="checkbox" id="speakOut" checked> Read result aloud for staff</label>
+    </div>
+    <p id="signerStatus" class="status" role="status"></p>
+    <div class="result" aria-live="polite">
+      <span class="label">Recognized English</span>
+      <p id="signerText" class="big">—</p>
+      <form id="correctForm" class="row hidden">
+        <label class="grow">Correct this <input type="text" id="correction" autocomplete="off"></label>
+        <button class="btn" type="submit">Send correction</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel staff" aria-labelledby="staffTitle">
+    <h2 id="staffTitle"><span class="who">Hearing staff member</span> speaks or types English</h2>
+    <div class="stage avatar">
+      <video id="avatarVideo" controls playsinline hidden aria-label="Signing avatar video"></video>
+      <img id="avatarImg" alt="Signing avatar (demo placeholder)" hidden>
+      <div id="avatarOff" class="stage-msg">The signing avatar appears here</div>
+    </div>
+    <form id="staffForm" class="row">
+      <label class="grow">Message to the visitor
+        <textarea id="staffText" rows="2" maxlength="2000" placeholder="Type what you want to say…"></textarea>
+      </label>
+    </form>
+    <div class="row">
+      <button id="staffSend" class="btn primary" type="button">Show in ASL</button>
+      <button id="staffMic" class="btn" type="button">Speak instead</button>
+    </div>
+    <div class="phrases" aria-label="Common counter phrases">
+      <button class="chip" data-phrase="Hello, how can I help you today?">Hello, how can I help you?</button>
+      <button class="chip" data-phrase="Please have a seat. We will call your name.">Please have a seat</button>
+      <button class="chip" data-phrase="Can I see your ID and insurance card?">ID and insurance card</button>
+      <button class="chip" data-phrase="Do you have any allergies to medication?">Any medication allergies?</button>
+      <button class="chip" data-phrase="Your prescription will be ready in fifteen minutes.">Ready in 15 minutes</button>
+      <button class="chip" data-phrase="The total is twenty dollars. Cash or card?">Cash or card?</button>
+      <button class="chip" data-phrase="Would you like me to write it down?">Write it down?</button>
+      <button class="chip" data-phrase="Thank you. Have a good day.">Thank you</button>
+    </div>
+    <p id="staffStatus" class="status" role="status"></p>
+  </section>
+
+  <section class="panel log" aria-labelledby="logTitle">
+    <div class="log-head">
+      <h2 id="logTitle">Conversation</h2>
+      <div class="row">
+        <button id="logExport" class="btn small">Download transcript</button>
+        <button id="logClear" class="btn small">Clear</button>
+      </div>
+    </div>
+    <ol id="logList" class="log-list" aria-live="polite"><li class="empty">No messages yet.</li></ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Built with the Sign-Speak API: IRIS 5 ASL recognition, signing avatar generation, speech recognition and speech synthesis. Video is processed to translate it and is not stored by this app.</p>
+</footer>
+<script src="realtime.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
